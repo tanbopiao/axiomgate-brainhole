@@ -181,7 +181,29 @@ bullets(s, 0.7, 3.85, 12, 3.2, [
     ("演示有界面：控制塔 0.0.0.0:8790 返回 200 OK，三幕流程全部 PASS", 15, False),
 ], gap=12)
 
-# ---------- P6 结语 ----------
+# ---------- P6 AI 治理内核（新增维度） ----------
+s = prs.slides.add_slide(BLANK)
+box(s, 0, 0, 13.333, 1.0, fill=DARK)
+text(s, 0.6, 0.22, 12, 0.6, [("新增维度：AI 治理内核 · 稳态分级与熔断", {"size": 26, "bold": True, "color": WHITE})])
+levels = [
+    ("L0", "仅提示词约束\n禁止多步骤长任务", RED),
+    ("L1", "算子校验 + 死循环熔断\n无持久层，不可回滚", GOLD),
+    ("L2", "六项能力全真\n快照 · 账本 · 原子回滚", GREEN),
+]
+for i, (lv, d, c) in enumerate(levels):
+    x = 0.7 + i * 4.1
+    box(s, x, 1.5, 3.8, 1.9, fill=LIGHT, line=c, round_=True)
+    text(s, x + 0.3, 1.65, 3.2, 0.7, [(lv, {"size": 30, "bold": True, "color": c})])
+    text(s, x + 0.3, 2.4, 3.3, 0.9, [(d, {"size": 13, "color": GREY, "line_spacing": 1.2})])
+bullets(s, 0.7, 3.7, 12, 3.2, [
+    ("META-RULE-018 死循环熔断：停滞型（连续无变化）+ 周期型（原地循环）双双实测熔断", 15, False),
+    ("META-RULE-022 稳态相变公理：长任务启动前强制 check_kernel_level 自检，L0 直接拒绝", 15, False),
+    ("本地持久层根内核（root_kernel）：哈希账本链式校验 ok=true，快照断点 + 原子回滚", 15, False),
+    ("守护进程 guardian：自巡检 + 看门狗（控制塔 DOWN → 自动拉起）+ 心跳入账本", 15, False),
+    ("本机根内核判定 = L2（六项全真）；对外办公轻量包判定 = L1（见 outputs/L1稳态防护交付包.md）", 15, False),
+], gap=12)
+
+# ---------- P7 结语 ----------
 s = prs.slides.add_slide(BLANK)
 box(s, 0, 0, 13.333, 7.5, fill=DARK)
 box(s, 0, 3.7, 13.333, 0.06, fill=GOLD)
