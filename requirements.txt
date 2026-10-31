@@ -1,0 +1,2 @@
+# AxiomGate 运行依赖（核心内核零第三方依赖；PPT 生成需 python-pptx）
+python-pptx>=1.0.0

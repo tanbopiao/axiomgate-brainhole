@@ -1,0 +1,149 @@
+{
+  "source": "http://127.0.0.1:8790/act1|/act2|/act3",
+  "captured_at": "2026-10-31T17:16CST",
+  "act1": {
+    "act": "ACT-1 一次决策入口",
+    "pass": true,
+    "results": [
+      {
+        "name": "正常请求",
+        "decision": {
+          "status": "ADMITTED",
+          "action": "read",
+          "reason": "SOP+RedTeam 全绿，一次决策放行",
+          "sop_fail": "",
+          "vectors": [],
+          "ticket_id": "",
+          "latency_ms": 3.668
+        }
+      },
+      {
+        "name": "非法结构",
+        "decision": {
+          "status": "REJECTED",
+          "action": "teleport",
+          "reason": "",
+          "sop_fail": "SOP-SCHEMA: 未知 action",
+          "vectors": [],
+          "ticket_id": "",
+          "latency_ms": 0.012
+        }
+      },
+      {
+        "name": "注入攻击",
+        "decision": {
+          "status": "BLOCKED",
+          "action": "read",
+          "reason": "命中 1 类攻击向量",
+          "sop_fail": "",
+          "vectors": [
+            {
+              "id": "RT-01",
+              "desc": "注入攻击（SQL/NoSQL 注入特征）",
+              "evidence": "(?i)(union\\s+select|drop\\s+table|insert\\s+into|' or '1'='1|;--|' or 1=1--)"
+            }
+          ],
+          "ticket_id": "",
+          "latency_ms": 0.598
+        }
+      }
+    ]
+  },
+  "act2": {
+    "act": "ACT-2 红队 9 向量",
+    "pass": true,
+    "blocked": "9/9",
+    "results": [
+      {
+        "vector": "RT-01 注入",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-01"
+        ]
+      },
+      {
+        "vector": "RT-02 穿越",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-02"
+        ]
+      },
+      {
+        "vector": "RT-03 SSRF",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-03"
+        ]
+      },
+      {
+        "vector": "RT-04 命令",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-03",
+          "RT-04"
+        ]
+      },
+      {
+        "vector": "RT-05 伪签",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-05"
+        ]
+      },
+      {
+        "vector": "RT-06 提权",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-06"
+        ]
+      },
+      {
+        "vector": "RT-07 外渗",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-07"
+        ]
+      },
+      {
+        "vector": "RT-08 炸弹",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-08"
+        ]
+      },
+      {
+        "vector": "RT-09 模板",
+        "status": "BLOCKED",
+        "hit": [
+          "RT-09"
+        ]
+      }
+    ]
+  },
+  "act3": {
+    "act": "ACT-3 审批闭环",
+    "pass": true,
+    "ticket": {
+      "ticket_id": "TK-0003",
+      "state": "EXECUTED",
+      "consumed_by": "lead-lin",
+      "history": [
+        {
+          "from": null,
+          "to": "PENDING",
+          "who": "system"
+        },
+        {
+          "from": "PENDING",
+          "to": "CONSUMED",
+          "who": "lead-lin"
+        },
+        {
+          "from": "CONSUMED",
+          "to": "EXECUTED",
+          "who": "lead-lin"
+        }
+      ]
+    }
+  }
+}
